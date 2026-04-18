@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grand Nexus Mall – Pamphlet</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #C9963B;
+    --gold-light: #F5E2B8;
+    --gold-dark: #8A621F;
+    --black: #0E0D0C;
+    --cream: #FAF6EF;
+    --off-white: #F2EDE3;
+    --charcoal: #2A2622;
+    --muted: #7A7068;
+    --red-accent: #C0392B;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--black);
+    width: 210mm;
+    margin: 0 auto;
+  }
+
+  /* ─── COVER ─── */
+  .cover {
+    background: var(--black);
+    min-height: 297mm;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 60px 40px;
+    page-break-after: always;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -80px; left: -80px;
+    width: 340px; height: 340px;
+    border: 1px solid rgba(201,150,59,0.15);
+    border-radius: 50%;
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; right: -60px;
+    width: 260px; height: 260px;
+    border: 1px solid rgba(201,150,59,0.12);
+    border-radius: 50%;
+  }
+
+  .cover-tag {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .cover h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 68px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1;
+    text-align: center;
+    margin-bottom: 6px;
+  }
+
+  .cover h1 span {
+    color: var(--gold);
+  }
+
+  .cover-sub {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 6px;
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .cover-divider {
+    width: 80px;
+    height: 1px;
+    background: var(--gold);
+    margin: 0 auto 48px;
+  }
+
+  .cover-badge {
+    display: flex;
+    gap: 32px;
+    margin-bottom: 60px;
+  }
+
+  .badge-item {
+    text-align: center;
+  }
+
+  .badge-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .badge-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.45);
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .cover-img-placeholder {
+    width: 100%;
+    max-width: 440px;
+    height: 200px;
+    border: 1px solid rgba(201,150,59,0.25);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(201,150,59,0.05);
+    margin-bottom: 48px;
+  }
+
+  .cover-img-placeholder svg {
+    opacity: 0.3;
+  }
+
+  .cover-tagline {
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 1.5px;
+    text-align: center;
+    font-weight: 300;
+  }
+
+  /* ─── PAGES ─── */
+  .page {
+    background: var(--cream);
+    min-height: 297mm;
+    padding: 48px 44px;
+    page-break-after: always;
+    position: relative;
+  }
+
+  .page-accent {
+    background: var(--off-white);
+  }
+
+  /* Section headers */
+  .section-eyebrow {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--charcoal);
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+
+  .section-body {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.75;
+    max-width: 500px;
+    margin-bottom: 32px;
+    font-weight: 300;
+  }
+
+  .rule {
+    width: 48px;
+    height: 2px;
+    background: var(--gold);
+    margin-bottom: 28px;
+  }
+
+  /* Store category grid */
+  .cat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 36px;
+  }
+
+  .cat-card {
+    background: #fff;
+    border: 1px solid rgba(201,150,59,0.15);
+    border-radius: 6px;
+    padding: 20px 20px 16px;
+  }
+
+  .cat-icon {
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+
+  .cat-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--charcoal);
+    margin-bottom: 4px;
+  }
+
+  .cat-count {
+    font-size: 12px;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+
+  .cat-stores {
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* Highlight strip */
+  .highlight-strip {
+    background: var(--black);
+    border-radius: 8px;
+    padding: 28px 28px;
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .hs-text {
+    flex: 1;
+  }
+
+  .hs-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .hs-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.3;
+    margin-bottom: 8px;
+  }
+
+  .hs-body {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  .hs-badge {
+    background: var(--gold);
+    color: var(--black);
+    font-weight: 700;
+    font-size: 12px;
+    padding: 8px 16px;
+    border-radius: 4px;
+    white-space: nowrap;
+    letter-spacing: 1px;
+  }
+
+  /* Floor map */
+  .floor-map {
+    border: 1px solid rgba(201,150,59,0.2);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 28px;
+  }
+
+  .floor-header {
+    background: var(--charcoal);
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .floor-header span {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .floor-header strong {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 14px;
+  }
+
+  .floor-body {
+    background: #fff;
+    padding: 20px;
+  }
+
+  .floor-zones {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .zone {
+    background: var(--off-white);
+    border-radius: 4px;
+    padding: 12px;
+    text-align: center;
+  }
+
+  .zone-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .zone-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--charcoal);
+  }
+
+  .zone.highlight-zone {
+    background: rgba(201,150,59,0.1);
+    border: 1px solid rgba(201,150,59,0.3);
+  }
+
+  .zone.highlight-zone .zone-name {
+    color: var(--gold-dark);
+  }
+
+  /* Offers section */
+  .offers-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 32px;
+  }
+
+  .offer-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    background: #fff;
+    border-radius: 6px;
+    border: 1px solid rgba(201,150,59,0.12);
+    padding: 16px 18px;
+  }
+
+  .offer-pct {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    min-width: 56px;
+  }
+
+  .offer-info h4 {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--charcoal);
+    margin-bottom: 3px;
+  }
+
+  .offer-info p {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  .offer-tag {
+    margin-left: auto;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    color: var(--red-accent);
+    background: rgba(192,57,43,0.07);
+    padding: 4px 10px;
+    border-radius: 3px;
+    white-space: nowrap;
+    align-self: center;
+    text-transform: uppercase;
+  }
+
+  /* Amenities */
+  .amenities-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 32px;
+  }
+
+  .amenity {
+    text-align: center;
+    padding: 20px 12px;
+    background: #fff;
+    border-radius: 6px;
+    border: 1px solid rgba(201,150,59,0.12);
+  }
+
+  .amenity-icon {
+    font-size: 24px;
+    margin-bottom: 8px;
+  }
+
+  .amenity-name {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--charcoal);
+    margin-bottom: 4px;
+  }
+
+  .amenity-detail {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 300;
+    line-height: 1.4;
+  }
+
+  /* Info box */
+  .info-box {
+    background: var(--charcoal);
+    border-radius: 8px;
+    padding: 28px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+
+  .info-col h4 {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .info-col p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .info-col a {
+    color: var(--gold);
+    text-decoration: none;
+  }
+
+  /* Footer strip */
+  .footer-strip {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: var(--gold);
+    height: 6px;
+  }
+
+  .page-footer {
+    position: absolute;
+    bottom: 20px;
+    left: 44px; right: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .pf-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--charcoal);
+  }
+
+  .pf-pg {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 2px;
+  }
+
+  /* Two-col layout */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+
+  /* Testimonial */
+  .testimonial {
+    background: #fff;
+    border-left: 3px solid var(--gold);
+    border-radius: 0 6px 6px 0;
+    padding: 20px 20px;
+    margin-bottom: 28px;
+  }
+
+  .testimonial p {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-style: italic;
+    color: var(--charcoal);
+    line-height: 1.7;
+    margin-bottom: 12px;
+  }
+
+  .testimonial cite {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    font-style: normal;
+    text-transform: uppercase;
+  }
+
+  /* Events */
+  .events-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .event-row {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .event-date {
+    background: var(--gold);
+    color: var(--black);
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 6px 10px;
+    border-radius: 4px;
+    white-space: nowrap;
+    min-width: 52px;
+    text-align: center;
+  }
+
+  .event-info h4 {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--charcoal);
+    margin-bottom: 2px;
+  }
+
+  .event-info p {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  @media print {
+    body { width: 210mm; }
+    .page, .cover { page-break-after: always; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════ COVER PAGE ═══════════ -->
+<div class="cover">
+  <p class="cover-tag">Welcome to</p>
+  <h1>GRAND<br><span>NEXUS</span></h1>
+  <p class="cover-sub">SHOPPING CENTRE</p>
+  <div class="cover-divider"></div>
+
+  <div class="cover-badge">
+    <div class="badge-item">
+      <div class="badge-num">200+</div>
+      <div class="badge-label">Stores</div>
+    </div>
+    <div class="badge-item">
+      <div class="badge-num">5</div>
+      <div class="badge-label">Floors</div>
+    </div>
+    <div class="badge-item">
+      <div class="badge-num">3000</div>
+      <div class="badge-label">Parking</div>
+    </div>
+    <div class="badge-item">
+      <div class="badge-num">12</div>
+      <div class="badge-label">Dining</div>
+    </div>
+  </div>
+
+  <div class="cover-img-placeholder">
+    <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="10" y="28" width="60" height="40" rx="3" stroke="#C9963B" stroke-width="1.5"/>
+      <rect x="22" y="16" width="36" height="14" rx="2" stroke="#C9963B" stroke-width="1.5"/>
+      <rect x="30" y="6" width="20" height="12" rx="2" stroke="#C9963B" stroke-width="1.5"/>
+      <line x1="10" y1="46" x2="70" y2="46" stroke="#C9963B" stroke-width="1"/>
+      <rect x="20" y="52" width="12" height="16" rx="1" stroke="#C9963B" stroke-width="1"/>
+      <rect x="48" y="52" width="12" height="16" rx="1" stroke="#C9963B" stroke-width="1"/>
+      <line x1="36" y1="68" x2="44" y2="68" stroke="#C9963B" stroke-width="1"/>
+      <line x1="40" y1="52" x2="40" y2="60" stroke="#C9963B" stroke-width="1"/>
+    </svg>
+  </div>
+
+  <p class="cover-tagline">Fashion · Dining · Entertainment · Lifestyle</p>
+</div>
+
+<!-- ═══════════ PAGE 1: About + Categories ═══════════ -->
+<div class="page">
+  <p class="section-eyebrow">Our Story</p>
+  <h2 class="section-title">The city's most<br>beloved destination</h2>
+  <div class="rule"></div>
+  <p class="section-body">Grand Nexus has been the heartbeat of premium retail since 2008. Spanning over 1.2 million sq ft across five dazzling floors, we bring you the world's finest brands, irresistible dining, and experiences that keep you coming back.</p>
+
+  <div class="highlight-strip">
+    <div class="hs-text">
+      <p class="hs-label">New Launch</p>
+      <p class="hs-title">The Rooftop Garden<br>Experience is now open</p>
+      <p class="hs-body">Dine under the stars with panoramic city views. 6 new restaurants, a sky bar, and weekend live music.</p>
+    </div>
+    <div class="hs-badge">Floor 5</div>
+  </div>
+
+  <p class="section-eyebrow">Shopping Categories</p>
+  <h2 class="section-title">Find everything<br>you love</h2>
+  <div class="rule"></div>
+
+  <div class="cat-grid">
+    <div class="cat-card">
+      <div class="cat-icon">👗</div>
+      <p class="cat-name">Fashion & Apparel</p>
+      <p class="cat-count">62 stores</p>
+      <p class="cat-stores">Zara, H&M, Mango, Levi's, Tommy Hilfiger, Marks & Spencer, Uniqlo + more</p>
+    </div>
+    <div class="cat-card">
+      <div class="cat-icon">💄</div>
+      <p class="cat-name">Beauty & Wellness</p>
+      <p class="cat-count">28 stores</p>
+      <p class="cat-stores">Sephora, MAC, The Body Shop, Kiehl's, L'Occitane, Rituals, Bath & Body Works</p>
+    </div>
+    <div class="cat-card">
+      <div class="cat-icon">📱</div>
+      <p class="cat-name">Electronics & Tech</p>
+      <p class="cat-count">18 stores</p>
+      <p class="cat-stores">Apple, Samsung, Sony, Bose, Croma, Xiaomi, OnePlus, JBL, Logitech</p>
+    </div>
+    <div class="cat-card">
+      <div class="cat-icon">🏠</div>
+      <p class="cat-name">Home & Lifestyle</p>
+      <p class="cat-count">24 stores</p>
+      <p class="cat-stores">IKEA Concept, Pottery Barn, Crate & Barrel, Fabindia, Ellementry, Good Earth</p>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span class="pf-brand">Grand Nexus</span>
+    <span class="pf-pg">01</span>
+  </div>
+  <div class="footer-strip"></div>
+</div>
+
+<!-- ═══════════ PAGE 2: Floor Guide ═══════════ -->
+<div class="page page-accent">
+  <p class="section-eyebrow">Navigation Guide</p>
+  <h2 class="section-title">Floor-by-floor<br>at a glance</h2>
+  <div class="rule"></div>
+  <p class="section-body">Five thoughtfully curated floors, each with its own distinct character. From streetwear to fine dining — every step of the way is an experience.</p>
+
+  <div class="floor-map">
+    <div class="floor-header">
+      <strong>Floor 5</strong><span>Rooftop & Dining</span>
+    </div>
+    <div class="floor-body">
+      <div class="floor-zones">
+        <div class="zone highlight-zone"><div class="zone-label">Zone A</div><div class="zone-name">Sky Dining</div></div>
+        <div class="zone highlight-zone"><div class="zone-label">Zone B</div><div class="zone-name">Rooftop Bar</div></div>
+        <div class="zone"><div class="zone-label">Zone C</div><div class="zone-name">Event Space</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="floor-map">
+    <div class="floor-header">
+      <strong>Floor 4</strong><span>Entertainment & Kids</span>
+    </div>
+    <div class="floor-body">
+      <div class="floor-zones">
+        <div class="zone"><div class="zone-label">Zone A</div><div class="zone-name">Cinema 12</div></div>
+        <div class="zone"><div class="zone-label">Zone B</div><div class="zone-name">Kids' Zone</div></div>
+        <div class="zone"><div class="zone-label">Zone C</div><div class="zone-name">Arcade</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="floor-map">
+    <div class="floor-header">
+      <strong>Floor 3</strong><span>Electronics & Sports</span>
+    </div>
+    <div class="floor-body">
+      <div class="floor-zones">
+        <div class="zone"><div class="zone-label">Zone A</div><div class="zone-name">Tech Hub</div></div>
+        <div class="zone"><div class="zone-label">Zone B</div><div class="zone-name">Sports World</div></div>
+        <div class="zone"><div class="zone-label">Zone C</div><div class="zone-name">Home Living</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="floor-map">
+    <div class="floor-header">
+      <strong>Floor 2</strong><span>Beauty & Accessories</span>
+    </div>
+    <div class="floor-body">
+      <div class="floor-zones">
+        <div class="zone"><div class="zone-label">Zone A</div><div class="zone-name">Beauty Hall</div></div>
+        <div class="zone"><div class="zone-label">Zone B</div><div class="zone-name">Jewellery</div></div>
+        <div class="zone"><div class="zone-label">Zone C</div><div class="zone-name">Bags & Shoes</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="floor-map">
+    <div class="floor-header">
+      <strong>Floor 1</strong><span>Fashion & Flagship Stores</span>
+    </div>
+    <div class="floor-body">
+      <div class="floor-zones">
+        <div class="zone highlight-zone"><div class="zone-label">Zone A</div><div class="zone-name">Flagship Row</div></div>
+        <div class="zone"><div class="zone-label">Zone B</div><div class="zone-name">Women's Fashion</div></div>
+        <div class="zone"><div class="zone-label">Zone C</div><div class="zone-name">Men's Fashion</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top: 8px; font-size: 11px; color: var(--muted); font-weight: 300;">
+    Ground Floor: Food Court · Supermarket · Pharmacy · Information Desk · Customer Service
+  </div>
+
+  <div class="page-footer">
+    <span class="pf-brand">Grand Nexus</span>
+    <span class="pf-pg">02</span>
+  </div>
+  <div class="footer-strip"></div>
+</div>
+
+<!-- ═══════════ PAGE 3: Offers + Events ═══════════ -->
+<div class="page">
+  <div class="two-col">
+    <div>
+      <p class="section-eyebrow">Current Offers</p>
+      <h2 class="section-title">Deals you<br>won't miss</h2>
+      <div class="rule"></div>
+      <div class="offers-list">
+        <div class="offer-row">
+          <div class="offer-pct">50%</div>
+          <div class="offer-info">
+            <h4>End of Season Sale</h4>
+            <p>All fashion brands across Floor 1 & 2. Selected styles only.</p>
+          </div>
+          <span class="offer-tag">Limited</span>
+        </div>
+        <div class="offer-row">
+          <div class="offer-pct">30%</div>
+          <div class="offer-info">
+            <h4>Electronics Week</h4>
+            <p>Smartphones, tablets & accessories at floor 3 tech stores.</p>
+          </div>
+          <span class="offer-tag">This Week</span>
+        </div>
+        <div class="offer-row">
+          <div class="offer-pct">20%</div>
+          <div class="offer-info">
+            <h4>Beauty Bonanza</h4>
+            <p>Sitewide discount on all premium beauty brands. Floor 2.</p>
+          </div>
+          <span class="offer-tag">Ongoing</span>
+        </div>
+        <div class="offer-row">
+          <div class="offer-pct">2×1</div>
+          <div class="offer-info">
+            <h4>Dine & Win</h4>
+            <p>Buy one meal, get one free at select restaurants on Floor 5.</p>
+          </div>
+          <span class="offer-tag">Weekend</span>
+        </div>
+      </div>
+
+      <div class="testimonial">
+        <p>"Grand Nexus is the only place where I can shop, eat, watch a film and come back for more — all in one afternoon."</p>
+        <cite>— Priya M., Regular Visitor</cite>
+      </div>
+    </div>
+
+    <div>
+      <p class="section-eyebrow">Upcoming Events</p>
+      <h2 class="section-title">Something<br>always on</h2>
+      <div class="rule"></div>
+      <div class="events-list">
+        <div class="event-row">
+          <div class="event-date">Apr 20</div>
+          <div class="event-info">
+            <h4>Spring Fashion Show</h4>
+            <p>Live runway showcase · Floor 1 Atrium · 5 PM</p>
+          </div>
+        </div>
+        <div class="event-row">
+          <div class="event-date">Apr 26</div>
+          <div class="event-info">
+            <h4>Kids Art Workshop</h4>
+            <p>Free creativity sessions for ages 5–12 · Floor 4 Kids Zone</p>
+          </div>
+        </div>
+        <div class="event-row">
+          <div class="event-date">May 1</div>
+          <div class="event-info">
+            <h4>Live Music Night</h4>
+            <p>Rooftop acoustic sessions · Floor 5 · 7 PM onwards</p>
+          </div>
+        </div>
+        <div class="event-row">
+          <div class="event-date">May 4</div>
+          <div class="event-info">
+            <h4>Food Festival</h4>
+            <p>Cuisines from 20 countries · Ground Food Court · All day</p>
+          </div>
+        </div>
+        <div class="event-row">
+          <div class="event-date">May 10</div>
+          <div class="event-info">
+            <h4>Tech Fair 2026</h4>
+            <p>Demos, launches & giveaways · Floor 3 · 11 AM – 8 PM</p>
+          </div>
+        </div>
+        <div class="event-row">
+          <div class="event-date">May 18</div>
+          <div class="event-info">
+            <h4>Beauty Masterclass</h4>
+            <p>Expert makeup tutorials · Floor 2 Beauty Hall · 2 PM</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span class="pf-brand">Grand Nexus</span>
+    <span class="pf-pg">03</span>
+  </div>
+  <div class="footer-strip"></div>
+</div>
+
+<!-- ═══════════ PAGE 4: Amenities + Contact ═══════════ -->
+<div class="page page-accent">
+  <p class="section-eyebrow">Guest Services</p>
+  <h2 class="section-title">Every comfort<br>considered</h2>
+  <div class="rule"></div>
+
+  <div class="amenities-grid">
+    <div class="amenity">
+      <div class="amenity-icon">🅿️</div>
+      <p class="amenity-name">Parking</p>
+      <p class="amenity-detail">3,000 spaces across 3 levels. Valet available.</p>
+    </div>
+    <div class="amenity">
+      <div class="amenity-icon">♿</div>
+      <p class="amenity-name">Accessibility</p>
+      <p class="amenity-detail">Wheelchair ramps, elevators & accessible restrooms.</p>
+    </div>
+    <div class="amenity">
+      <div class="amenity-icon">🍼</div>
+      <p class="amenity-name">Baby Care</p>
+      <p class="amenity-detail">Nursing rooms & stroller-friendly pathways.</p>
+    </div>
+    <div class="amenity">
+      <div class="amenity-icon">📶</div>
+      <p class="amenity-name">Free Wi-Fi</p>
+      <p class="amenity-detail">High-speed Wi-Fi throughout all floors. No login.</p>
+    </div>
+    <div class="amenity">
+      <div class="amenity-icon">💳</div>
+      <p class="amenity-name">Loyalty Card</p>
+      <p class="amenity-detail">Earn points on every purchase. Redeem for rewards.</p>
+    </div>
+    <div class="amenity">
+      <div class="amenity-icon">🎁</div>
+      <p class="amenity-name">Gift Wrapping</p>
+      <p class="amenity-detail">Complimentary wrapping at all service desks.</p>
+    </div>
+    <div class="amenity">
+      <div class="amenity-icon">🏧</div>
+      <p class="amenity-name">ATM & Currency</p>
+      <p class="amenity-detail">6 ATMs & 2 forex counters on Ground Floor.</p>
+    </div>
+    <div class="amenity">
+      <div class="amenity-icon">🚌</div>
+      <p class="amenity-name">Shuttle Service</p>
+      <p class="amenity-detail">Free shuttles from Central Station every 15 min.</p>
+    </div>
+    <div class="amenity">
+      <div class="amenity-icon">🛡️</div>
+      <p class="amenity-name">Security</p>
+      <p class="amenity-detail">24/7 CCTV monitoring & trained security staff.</p>
+    </div>
+  </div>
+
+  <div class="info-box">
+    <div class="info-col">
+      <h4>Opening Hours</h4>
+      <p>
+        Monday – Thursday<br>10:00 AM – 9:00 PM<br><br>
+        Friday – Sunday<br>10:00 AM – 10:30 PM<br><br>
+        Public Holidays<br>11:00 AM – 9:00 PM
+      </p>
+    </div>
+    <div class="info-col">
+      <h4>Find Us</h4>
+      <p>
+        12 Commerce Boulevard,<br>
+        City Centre, PIN 380001<br><br>
+        📞 +91 79 4400 0000<br>
+        ✉ <a href="mailto:info@grandnexus.com">info@grandnexus.com</a><br>
+        🌐 <a href="#">www.grandnexusmall.com</a><br><br>
+        Follow us @grandnexusmall
+      </p>
+    </div>
+  </div>
+
+  <p style="font-size: 11px; color: var(--muted); text-align: center; font-weight: 300; line-height: 1.7;">
+    Store hours may vary · Offers valid while stocks last · Management reserves the right to change events without prior notice
+  </p>
+
+  <div class="page-footer">
+    <span class="pf-brand">Grand Nexus</span>
+    <span class="pf-pg">04</span>
+  </div>
+  <div class="footer-strip"></div>
+</div>
+
+</body>
+</html>
